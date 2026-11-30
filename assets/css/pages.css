@@ -52,7 +52,7 @@
      titre réduit pour que « accompagnement, » tienne sans être coupé. */
   .page-hero--photo-left .page-hero__inner { padding-block: var(--space-6); }
   .page-hero--photo-left .hero__panel { max-width: 360px; justify-self: end; }
-  .page-hero.page-hero--photo-left .hero__title { font-size: 1.7rem; }
+  .page-hero.page-hero--photo-left .hero__title { font-size: calc(1.7rem * var(--fs-scale-title)); }
 }
 @media (min-width: 768.01px) and (max-width: 949.98px) {
   /* Tablette : pas la place de mettre l'encadré à côté de la photo, on reprend la mise en page
@@ -89,7 +89,7 @@
 }
 
 /* Titre un peu plus petit que l'accueil : « accompagnement, » tient dans l'encadré. */
-.page-hero .hero__title { font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.45rem); }
+.page-hero .hero__title { font-size: calc(clamp(1.75rem, 1.2rem + 1.5vw, 2.45rem) * var(--fs-scale-title)); }
 
 /* ---- Liste à coches ---- */
 .check-list { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-5); }
@@ -120,16 +120,19 @@
 .sector-block__actions { margin-top: var(--space-6); }
 .sector-block--reverse .sector-block__media { order: -1; }
 .split-media--plain img { width: 100%; height: auto; }
+/* Photo large dont les personnes sont à gauche (entretien en agence) : dans le cadre 5:4,
+   on garde la partie gauche pour que les deux personnes restent visibles, y compris sur mobile. */
+.media--people-left img { object-position: 15% 50%; }
 
 /* ---- Encart centré ---- */
 .note-block { text-align: center; max-width: 680px; margin-inline: auto; position: relative; }
-.note-block .h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); }
+.note-block .h2 { font-size: calc(clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem) * var(--fs-scale-title)); }
 .note-block p { color: var(--color-text-muted); margin-block: var(--space-4) var(--space-6); }
 
 /* ---- Grilles de cartes ---- */
 .grid--4 { grid-template-columns: repeat(4, 1fr); }
 .value-card--sm { padding: var(--space-6) var(--space-5); }
-.value-card--sm .value-card__title { font-size: 1.05rem; }
+.value-card--sm .value-card__title { font-size: calc(1.05rem * var(--fs-scale-title)); }
 
 /* ---- Section entreprises (fond bleu) ---- */
 .section--blue { background: var(--color-primary-strong); color: #fff; position: relative; overflow: hidden; }
@@ -142,7 +145,7 @@
   border-radius: var(--radius-lg);
   padding: var(--space-6);
 }
-.card--glass h3 { color: #fff; font-size: 1.1rem; font-weight: 600; margin-bottom: var(--space-2); font-family: var(--font-display); }
+.card--glass h3 { color: #fff; font-size: calc(1.1rem * var(--fs-scale-title)); font-weight: 600; margin-bottom: var(--space-2); font-family: var(--font-display); }
 .card--glass p { color: rgba(255, 255, 255, 0.85); }
 
 /* ---- Deux cartes d’orientation ---- */
@@ -153,7 +156,7 @@
 
 /* ---- FAQ : en-tête avec recherche ---- */
 .faq-hero { background: var(--color-primary-50); text-align: center; position: relative; overflow: hidden; }
-.faq-hero__title { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); }
+.faq-hero__title { font-size: calc(clamp(1.8rem, 1.3rem + 2vw, 2.6rem) * var(--fs-scale-title)); }
 .faq-hero .lead { margin-top: var(--space-3); }
 .faq-search { max-width: 600px; margin: var(--space-6) auto 0; position: relative; }
 .faq-search .icon { position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--color-text-muted); pointer-events: none; }
@@ -235,7 +238,7 @@
 @media (max-width: 560px) {
   .grid--4 { grid-template-columns: 1fr; }
   .page-hero .hero__actions .btn { width: auto; }
-  .page-hero .hero__title { font-size: min(1.75rem, 7vw); }
+  .page-hero .hero__title { font-size: calc(min(1.75rem, 7vw) * var(--fs-scale-title)); }
   /* Sur l'accueil la 2e ligne reste d'un bloc ; ici elle est plus longue, elle peut passer à la ligne. */
   .page-hero .hero__title em { white-space: normal; }
   .choice-card { padding: var(--space-6) var(--space-5); }

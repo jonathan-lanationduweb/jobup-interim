@@ -10,7 +10,7 @@
 .footer-claim {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.9rem, 1.2rem + 3vw, 3.4rem);
+  font-size: calc(clamp(1.9rem, 1.2rem + 3vw, 3.4rem) * var(--fs-scale-title));
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-align: center;

@@ -34,11 +34,15 @@
   --font-display: "Poppins", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
 
-  --fs-display: clamp(2.4rem, 1.4rem + 3.6vw, 4rem);
-  --fs-h1: clamp(2.1rem, 1.4rem + 2.8vw, 3.25rem);
-  --fs-h2: clamp(1.9rem, 1.3rem + 2.2vw, 2.85rem);
-  --fs-h3: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
-  --fs-lead: clamp(1.02rem, 0.95rem + 0.4vw, 1.2rem);
+  /* Échelle typographique : titres et paragraphes (1 = tailles d’origine de la maquette).
+     Menus, boutons, champs de formulaire et petits libellés ne sont pas concernés. */
+  --fs-scale-title: 0.95;
+  --fs-scale-text: 0.975;
+  --fs-display: calc(clamp(2.4rem, 1.4rem + 3.6vw, 4rem) * var(--fs-scale-title));
+  --fs-h1: calc(clamp(2.1rem, 1.4rem + 2.8vw, 3.25rem) * var(--fs-scale-title));
+  --fs-h2: calc(clamp(1.9rem, 1.3rem + 2.2vw, 2.85rem) * var(--fs-scale-title));
+  --fs-h3: calc(clamp(1.15rem, 1rem + 0.6vw, 1.4rem) * var(--fs-scale-title));
+  --fs-lead: calc(clamp(1.02rem, 0.95rem + 0.4vw, 1.2rem) * var(--fs-scale-text));
   --fs-body: 1rem;
   --fs-small: 0.875rem;
   --fs-eyebrow: 0.78rem;

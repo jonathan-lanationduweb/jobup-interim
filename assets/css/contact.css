@@ -18,7 +18,7 @@
   position: relative;
   overflow: hidden;
 }
-.contact-card__title { color: #fff; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); margin-bottom: var(--space-3); position: relative; z-index: 1; }
+.contact-card__title { color: #fff; font-size: calc(clamp(1.5rem, 1.2rem + 1.2vw, 2rem) * var(--fs-scale-title)); margin-bottom: var(--space-3); position: relative; z-index: 1; }
 
 /* En-tête des pages Contact / Déposer un CV */
 .contact-head { margin-bottom: var(--space-7); }
@@ -72,7 +72,7 @@
   color: var(--color-text-muted);
   margin-bottom: var(--space-2);
 }
-.form-step__title { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem); font-weight: 700; }
+.form-step__title { font-size: calc(clamp(1.4rem, 1.1rem + 1vw, 1.8rem) * var(--fs-scale-title)); font-weight: 700; }
 .form-step__subtitle { color: var(--color-text-muted); margin-top: var(--space-2); margin-bottom: var(--space-6); }
 
 .form-row { display: grid; gap: var(--space-5); }
@@ -203,7 +203,7 @@
   padding: var(--space-5) var(--space-6);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: calc(1.05rem * var(--fs-scale-title));
   color: var(--color-text);
 }
 .faq-item__toggle {
@@ -291,8 +291,8 @@
   background: var(--color-border);
   z-index: 1;
 }
-.next-step__title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--color-text); margin-bottom: var(--space-2); }
-.next-step p { color: var(--color-text-muted); font-size: 0.95rem; }
+.next-step__title { font-family: var(--font-display); font-size: calc(1.05rem * var(--fs-scale-title)); font-weight: 600; color: var(--color-text); margin-bottom: var(--space-2); }
+.next-step p { color: var(--color-text-muted); font-size: calc(0.95rem * var(--fs-scale-text)); }
 @media (max-width: 768px) {
   .next-steps__list { grid-template-columns: 1fr 1fr; gap: var(--space-7) var(--space-5); }
   .next-step:not(:last-child)::after { display: none; }

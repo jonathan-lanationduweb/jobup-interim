@@ -62,7 +62,7 @@
 }
 .hero__badge .icon { width: 1.1em; height: 1.1em; color: #93C5FD; }
 .hero__title {
-  font-size: clamp(1.9rem, 1.4rem + 1.7vw, 2.85rem);
+  font-size: calc(clamp(1.9rem, 1.4rem + 1.7vw, 2.85rem) * var(--fs-scale-title));
   font-weight: 700;
   line-height: 1.1;
   color: #fff;
@@ -70,7 +70,7 @@
 }
 .hero__title em { font-style: normal; color: #93C5FD; }
 .hero__subtitle {
-  font-size: var(--fs-body);
+  font-size: calc(var(--fs-body) * var(--fs-scale-text));
   color: rgba(255, 255, 255, 0.86);
   max-width: 40ch;
   margin-bottom: var(--space-5);
@@ -106,7 +106,7 @@
   gap: 0.45em;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+  font-size: calc(clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem) * var(--fs-scale-title));
   color: #fff;
   line-height: 1;
   height: 2.2rem;
@@ -286,12 +286,12 @@
 }
 .process-step__title {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: calc(1.05rem * var(--fs-scale-title));
   font-weight: 600;
   color: var(--color-text);
   margin-bottom: var(--space-2);
 }
-.process-step p { color: var(--color-text-muted); font-size: 0.95rem; }
+.process-step p { color: var(--color-text-muted); font-size: calc(0.95rem * var(--fs-scale-text)); }
 
 /* ----------------------------- QUI SOMMES-NOUS -------------------------- */
 .histoire__actions { margin-top: var(--space-6); }
@@ -315,7 +315,7 @@
    pour garder des titres lisibles ; deux colonnes sur tablette, une sur mobile. */
 .job-families .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .job-families .grid--4 .value-card { padding: var(--space-6) var(--space-5); }
-.job-families .grid--4 .value-card__title { font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.2rem); }
+.job-families .grid--4 .value-card__title { font-size: calc(clamp(1.05rem, 0.95rem + 0.3vw, 1.2rem) * var(--fs-scale-title)); }
 @media (max-width: 1024px) { .job-families .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .job-families .grid--4 { grid-template-columns: 1fr; } }
 .job-family__link .icon { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
@@ -338,7 +338,7 @@
 }
 .faq-card__q {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: calc(1rem * var(--fs-scale-title));
   font-weight: 600;
   color: var(--color-text);
   margin-bottom: var(--space-2);
@@ -360,7 +360,7 @@
 }
 .faq-card__btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; border-radius: var(--radius-sm, 6px); }
 .faq-card__toggle { display: none; }
-.faq-card p { color: var(--color-text-muted); font-size: 0.95rem; }
+.faq-card p { color: var(--color-text-muted); font-size: calc(0.95rem * var(--fs-scale-text)); }
 .faq-card a { color: var(--color-primary); font-weight: 500; }
 .faq-cards__more { text-align: center; margin-top: var(--space-7); }
 .faq-cards__more a {
