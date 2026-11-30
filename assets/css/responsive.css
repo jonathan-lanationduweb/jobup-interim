@@ -3,15 +3,17 @@
    Targets: 1440+ / 1024 / 768 / 320
    ========================================================================== */
 
-/* ---- Reveal-on-scroll animation primitives ---- */
-[data-animate] {
+/* ---- Reveal-on-scroll animation primitives ----
+   Le contenu n'est masqué que lorsque animations.js est actif (classe .anim-ready sur <html>) :
+   sans JavaScript, pour l'impression ou pour un robot, tout reste visible. Le script affiche
+   d'emblée ce qui est déjà à l'écran et révèle le reste un peu avant qu'il n'arrive en vue. */
+.anim-ready [data-animate] {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-  will-change: opacity, transform;
+  transform: translateY(20px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
 }
-[data-animate="fade"] { transform: none; }
-[data-animate].is-visible { opacity: 1; transform: none; }
+.anim-ready [data-animate="fade"] { transform: none; }
+.anim-ready [data-animate].is-visible { opacity: 1; transform: none; }
 [data-animate-delay="1"] { transition-delay: 0.08s; }
 [data-animate-delay="2"] { transition-delay: 0.16s; }
 [data-animate-delay="3"] { transition-delay: 0.24s; }
