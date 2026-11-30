@@ -246,6 +246,8 @@
 .sector-stack__img.is-main   { transform: translateX(0)   scale(1);    z-index: 3; opacity: 1;   cursor: default; }
 .sector-stack__img.is-top    { transform: translateX(42%) scale(0.94); z-index: 2; opacity: 1; }
 .sector-stack__img.is-bottom { transform: translateX(66%) scale(0.90); z-index: 1; opacity: 0.95; }
+/* 4e secteur : en attente derrière la photo principale, invisible et non cliquable. */
+.sector-stack__img.is-back   { transform: translateX(0)   scale(0.86); z-index: 0; opacity: 0; pointer-events: none; }
 
 /* ----------------------------- PROCESS ---------------------------------- */
 .process__steps {
@@ -309,6 +311,13 @@
   color: var(--color-primary);
 }
 .job-families__more { margin-top: var(--space-8); text-align: center; }
+/* Quatre familles de métiers : colonnes égales sur une ligne, cartes un peu plus compactes
+   pour garder des titres lisibles ; deux colonnes sur tablette, une sur mobile. */
+.job-families .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.job-families .grid--4 .value-card { padding: var(--space-6) var(--space-5); }
+.job-families .grid--4 .value-card__title { font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.2rem); }
+@media (max-width: 1024px) { .job-families .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .job-families .grid--4 { grid-template-columns: 1fr; } }
 .job-family__link .icon { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
 .job-family__link:hover .icon { transform: translateX(3px); }
 

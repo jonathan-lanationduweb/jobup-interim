@@ -1,5 +1,5 @@
 /* ==========================================================================
-   sectors.js — Carousel "Nos expertises" (BTP / Tertiaire / Environnement)
+   sectors.js — Carousel "Nos expertises" (BTP / Logistique / Tertiaire / Environnement)
    Seuls changent : image principale, ordre des images secondaires, titre,
    description, points clés, couleur d'accent et lien du bouton.
    ========================================================================== */
@@ -13,6 +13,14 @@
       color: "#F59E0B",
       text: "Rejoignez nos équipes sur des chantiers variés, en neuf comme en rénovation.",
       points: ["Gros œuvre", "Travaux publics", "Second œuvre", "Encadrement de chantier"],
+      href: "deposer-un-cv/"
+    },
+    {
+      key: "logistique",
+      name: "Logistique & Entrepôt",
+      color: "#0EA5E9",
+      text: "Entrepôts, plateformes de distribution et sites de stockage : des postes au cœur des flux de marchandises, de la réception à l'expédition.",
+      points: ["Préparation de commandes", "Manutention", "Conduite de chariots", "Gestion de stock"],
       href: "deposer-un-cv/"
     },
     {
@@ -48,7 +56,8 @@
 
     var tick = '<span class="tick"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>';
     var current = 0;
-    var POS = ["is-main", "is-top", "is-bottom"];
+    // Trois photos visibles à la fois ; la quatrième attend, invisible, derrière la principale.
+    var POS = ["is-main", "is-top", "is-bottom", "is-back"];
 
     function render(i) {
       current = (i + SECTORS.length) % SECTORS.length;
@@ -63,7 +72,7 @@
       // Stacked images: active = main, others fall behind (rotating order)
       imgs.forEach(function (img) {
         var idx = parseInt(img.getAttribute("data-sector-img"), 10);
-        var rel = (idx - current + SECTORS.length) % SECTORS.length; // 0 main, 1 top, 2 bottom
+        var rel = (idx - current + SECTORS.length) % SECTORS.length; // 0 main, 1 top, 2 bottom, 3 back
         POS.forEach(function (c) { img.classList.remove(c); });
         img.classList.add(POS[rel]);
       });

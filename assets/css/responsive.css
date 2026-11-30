@@ -119,6 +119,8 @@
   .hero__title { line-height: 1.08; margin-bottom: var(--space-2); }
   /* Surtitre et « commence ici. » toujours sur une seule ligne. */
   .hero__badge { white-space: nowrap; max-width: 100%; font-size: min(0.78rem, 3.1vw); padding: 0.45em 0.8em; }
+  /* Quatre secteurs : le surtitre de l’accueil passe sur deux lignes plutôt que de dépasser l’écran. */
+  .hero .hero__badge { white-space: normal; text-wrap: balance; border-radius: var(--radius-lg); }
   .hero__title em { white-space: nowrap; }
   /* « Votre prochaine mission, » tient sur une ligne, « commence ici. » sur la suivante. */
   .hero__title { font-size: min(1.85rem, 6vw); }
