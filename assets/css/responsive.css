@@ -122,6 +122,8 @@
   /* Quatre secteurs : le surtitre de l’accueil passe sur deux lignes plutôt que de dépasser l’écran. */
   .hero .hero__badge { white-space: normal; text-wrap: balance; border-radius: var(--radius-lg); }
   .hero__title em { white-space: nowrap; }
+  /* Accueil : « à Montreuil et en Île‑de‑France. » peut passer à la ligne, sinon il dépasse de l’écran. */
+  .hero .hero__title em { white-space: normal; }
   /* « Votre prochaine mission, » tient sur une ligne, « commence ici. » sur la suivante. */
   .hero__title { font-size: min(1.85rem, 6vw); }
   .hero__subtitle { font-size: min(0.95rem, 3.75vw); line-height: 1.45; max-width: none; margin-bottom: var(--space-4); }
