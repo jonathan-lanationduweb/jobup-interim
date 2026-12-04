@@ -279,5 +279,9 @@
   }
   .carousel-dots__dot[aria-current="true"]::before { width: 22px; background: var(--color-primary); }
   .carousel-dots__dot:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 999px; }
+  /* Sur fond bleu (accueil « Le travail temporaire ») : points blancs. */
+  .section--blue .carousel-dots__dot::before { background: rgba(255, 255, 255, 0.4); }
+  .section--blue .carousel-dots__dot[aria-current="true"]::before { background: #fff; }
+  .section--blue .carousel-dots__dot:focus-visible { outline-color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { .carousel-dots__dot::before { transition: none; } }
