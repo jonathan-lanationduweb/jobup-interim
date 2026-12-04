@@ -302,3 +302,86 @@
   .next-step { display: flex; align-items: center; gap: var(--space-4); text-align: left; }
   .next-step__num { flex: none; width: 44px; height: 44px; margin: 0; font-size: 1.05rem; }
 }
+
+/* ==========================================================================
+   Repris du WordPress (Elementor, décembre 2026)
+   ========================================================================== */
+
+/* Formulaires : le formulaire remonte sous le titre (espace au-dessus réduit). */
+.contact-section { padding-top: clamp(1.5rem, 0.75rem + 2vw, 3rem); }
+.contact-section[hidden] { display: none; }
+
+/* Portail « Emploi et recrutement » : deux entrées, candidat / entreprise. */
+.portal {
+  background: var(--color-bg);
+  padding-top: clamp(1.5rem, 0.75rem + 2vw, 3rem);
+  padding-bottom: 0.5rem;
+}
+.portal__title { margin-bottom: var(--space-3); }
+.portal__intro { max-width: 62ch; }
+.portal__choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 820px;
+  margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+.portal__choice {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 44px;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.portal__choice:hover { border-color: var(--color-primary); color: var(--color-text); }
+.portal__choice:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.portal__choice.is-active { border-color: var(--color-primary); background: var(--color-primary-50); box-shadow: var(--shadow-sm); }
+.portal__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-primary-50);
+  color: var(--color-primary);
+}
+.portal__icon .icon { width: 22px; height: 22px; }
+.portal__choice.is-active .portal__icon { background: var(--color-primary); color: #fff; }
+.portal__body { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.portal__label {
+  font-family: var(--font-display);
+  font-size: calc(1.05rem * var(--fs-scale-title));
+  font-weight: 700;
+  line-height: 1.25;
+}
+.portal__text { color: var(--color-text-muted); font-size: calc(0.9rem * var(--fs-scale-text)); line-height: 1.4; }
+.contact-section--portal { padding-top: clamp(1.25rem, 1rem + 1vw, 2rem); }
+
+@media (max-width: 560px) {
+  .portal__choices { grid-template-columns: 1fr; gap: 0.75rem; }
+  .portal__choice { padding: 0.875rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal__choice { transition: none; }
+}
+
+/* Bandeau « envoi en ligne bientôt », champs obligatoires, mention RGPD. */
+.form-notice {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-50);
+  color: var(--color-primary-dark);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.form-legend { margin: 0 0 1.5rem; color: var(--color-text-muted); font-size: var(--fs-small); }
+.form-privacy { margin-top: 1.5rem; color: var(--color-text-muted); font-size: 0.8125rem; line-height: 1.55; }

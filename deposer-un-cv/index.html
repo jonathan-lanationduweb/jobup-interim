@@ -29,7 +29,7 @@
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="../assets/css/app.css?v=20261130e" />
+  <link rel="stylesheet" href="../assets/css/app.css?v=20261204a" />
 
   <script type="application/ld+json">
   {
@@ -84,13 +84,26 @@
   </nav>
 
   <main id="main" data-screen-label="Déposer un CV">
-    <!-- ===================== COORDONNÉES + FORMULAIRE ===================== -->
-    <section class="section contact-section" id="postuler" aria-labelledby="contact-title">
-        <div class="container contact-head">
-          <h1 id="contact-title" class="h2 contact-head__title">Déposez votre CV dans notre agence <span class="text-accent">d’intérim à Montreuil.</span></h1>
-          <p class="lead">Votre recherche, puis vos coordonnées&nbsp;: comptez deux minutes. Notre équipe étudie votre dossier et revient vers vous.</p>
-          <p class="contact-head__switch">Vous êtes une entreprise ou vous avez une question&nbsp;? <a href="../contact/">Écrivez-nous depuis la page Contact <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-        </div>
+    <!-- ===================== PORTAIL : CANDIDAT / ENTREPRISE ===================== -->
+    <section class="section portal" data-portal aria-labelledby="portal-title">
+      <div class="container">
+        <h1 id="portal-title" class="h2 portal__title">Emploi et recrutement</h1>
+        <p class="lead portal__intro">Vous cherchez une mission ou vous recrutez&nbsp;? Choisissez le parcours qui vous correspond.</p>
+        <nav class="portal__choices" aria-label="Choisir un parcours">
+          <a id="portal-emploi" class="portal__choice is-active" href="?parcours=emploi" data-portal-target="emploi" aria-controls="postuler" aria-current="true">
+            <span class="portal__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+            <span class="portal__body"><span class="portal__label">Je recherche un emploi</span><span class="portal__text">Déposez votre CV&nbsp;: nous vous proposons des missions.</span></span>
+          </a>
+          <a id="portal-offre" class="portal__choice" href="?parcours=offre" data-portal-target="offre" aria-controls="contact-formulaire" aria-current="false">
+            <span class="portal__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span>
+            <span class="portal__body"><span class="portal__label">Je propose une offre</span><span class="portal__text">Décrivez votre besoin&nbsp;: nous vous présentons des profils.</span></span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================== JE RECHERCHE UN EMPLOI ===================== -->
+    <section class="section contact-section contact-section--portal" id="postuler" aria-labelledby="portal-emploi" data-portal-panel="emploi">
       <div class="container contact-grid">
         <!-- Coordonnées -->
         <div class="contact-card">
@@ -126,6 +139,8 @@
             <span class="stepper__seg" data-step-seg></span>
             <span class="stepper__seg" data-step-seg></span>
           </div>
+          <p class="form-notice" role="note">L’envoi en ligne ouvre bientôt. En attendant, appelez-nous ou écrivez-nous&nbsp;: nous étudions votre candidature avec vous.</p>
+          <p class="form-legend">Les champs marqués * sont obligatoires.</p>
 
           <!-- Step 2 : Votre besoin -->
           <div class="form-step" data-step="2">
@@ -150,7 +165,7 @@
               <label class="field">
                 <span class="field__label">Poste actuel ou recherché <span class="upload__req" aria-hidden="true">*</span></span>
                 <input class="input" type="text" name="poste" placeholder="Maçon" required />
-                <span class="field-error" hidden>Merci d'indiquer un poste.</span>
+                <span class="field-error" hidden>Merci d’indiquer un poste.</span>
               </label>
 
               <div class="form-row form-row--2">
@@ -182,7 +197,7 @@
                     </div>
                     <div class="dropzone__file">
                       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-                      <span data-file-name>document.pdf</span>
+                      <span data-file-name></span>
                       <button type="button" class="dropzone__remove" data-file-remove>Retirer</button>
                     </div>
                   </div>
@@ -201,7 +216,7 @@
                     </div>
                     <div class="dropzone__file">
                       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-                      <span data-file-name>document.pdf</span>
+                      <span data-file-name></span>
                       <button type="button" class="dropzone__remove" data-file-remove>Retirer</button>
                     </div>
                   </div>
@@ -216,18 +231,18 @@
           <div class="form-step" data-step="3">
             <p class="form-step__kicker">Étape <span data-step-current>2</span> / <span data-step-total>2</span></p>
             <h2 class="form-step__title">Vos coordonnées</h2>
-            <p class="form-step__subtitle">Pour que l'on puisse vous recontacter rapidement.</p>
+            <p class="form-step__subtitle">Pour que l’on puisse vous recontacter rapidement.</p>
 
             <div class="form-row form-row--2">
               <label class="field">
                 <span class="field__label">Prénom <span class="upload__req" aria-hidden="true">*</span></span>
                 <input class="input" type="text" name="prenom" placeholder="Votre prénom" required />
-                <span class="field-error" hidden>Merci d'indiquer votre prénom.</span>
+                <span class="field-error" hidden>Merci d’indiquer votre prénom.</span>
               </label>
               <label class="field">
                 <span class="field__label">Nom <span class="upload__req" aria-hidden="true">*</span></span>
                 <input class="input" type="text" name="nom" placeholder="Votre nom" required />
-                <span class="field-error" hidden>Merci d'indiquer votre nom.</span>
+                <span class="field-error" hidden>Merci d’indiquer votre nom.</span>
               </label>
             </div>
 
@@ -235,12 +250,12 @@
               <label class="field">
                 <span class="field__label">Email <span class="upload__req" aria-hidden="true">*</span></span>
                 <input class="input" type="email" name="email" placeholder="vous@email.fr" required />
-                <span class="field-error" hidden>Merci d'indiquer un email valide.</span>
+                <span class="field-error" hidden>Merci d’indiquer un email valide.</span>
               </label>
               <label class="field">
                 <span class="field__label">Téléphone <span class="upload__req" aria-hidden="true">*</span></span>
                 <input class="input" type="tel" name="telephone" placeholder="06 12 34 56 78" required />
-                <span class="field-error" hidden>Merci d'indiquer un téléphone.</span>
+                <span class="field-error" hidden>Merci d’indiquer un téléphone.</span>
               </label>
             </div>
 
@@ -252,9 +267,9 @@
             <label class="check" style="margin-top:1.5rem; align-items:flex-start">
               <input type="checkbox" name="consent" required />
               <span class="check__box"></span>
-              <span style="font-size:var(--fs-small)">J'accepte que mes informations soient utilisées pour être recontacté(e) par JOBUP Intérim.</span>
+              <span style="font-size:var(--fs-small)">J’accepte que mes informations soient utilisées pour être recontacté(e) par JOBUP Intérim. <span class="upload__req" aria-hidden="true">*</span></span>
             </label>
-            <span class="field-error" hidden>Merci d'accepter pour continuer.</span>
+            <span class="field-error" hidden>Merci d’accepter pour continuer.</span>
           </div>
 
           <!-- Success -->
@@ -265,6 +280,202 @@
           </div>
 
           <p class="form-alert" data-form-alert role="alert" hidden></p>
+          <p class="form-privacy" data-privacy>JOBUP Intérim utilise ces informations uniquement pour étudier votre candidature et vous recontacter. Elles sont réservées à notre équipe et supprimées 24&nbsp;mois après leur réception. Vous pouvez y accéder, les corriger ou les faire supprimer en écrivant à contact@<wbr>jobinterim.com.</p>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--ghost btn--back" data-prev>← Précédent</button>
+            <button type="button" class="btn btn--deep" data-next>Continuer →</button>
+            <button type="submit" class="btn btn--deep" data-submit style="display:none">Envoyer ma demande</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== JE PROPOSE UNE OFFRE ===================== -->
+    <section class="section contact-section contact-section--portal" id="contact-formulaire" aria-labelledby="portal-offre" data-portal-panel="offre" hidden>
+      <div class="container contact-grid">
+        <!-- Coordonnées -->
+        <div class="contact-card">
+          <span class="deco-circle deco-circle--fill" style="width:320px;height:320px;right:-120px;bottom:-120px"></span>
+          <h2 class="contact-card__title">Parlons-en directement</h2>
+          <p class="contact-card__intro">Vous préférez le téléphone ou l’e-mail&nbsp;? Nous restons joignables.</p>
+          <ul class="contact-list">
+            <li class="contact-list__item">
+              <span class="contact-list__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+              <div><p class="contact-list__label">Téléphone</p><p class="contact-list__value"><a href="tel:+33148302902" data-site-tel>01&nbsp;48&nbsp;30&nbsp;29&nbsp;02</a></p></div>
+            </li>
+            <li class="contact-list__item">
+              <span class="contact-list__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+              <div><p class="contact-list__label">Email</p><p class="contact-list__value"><a href="mailto:contact@jobinterim.com" data-site-email>contact@<wbr>jobinterim.com</a></p></div>
+            </li>
+            <li class="contact-list__item">
+              <span class="contact-list__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><p class="contact-list__label">Adresse</p><p class="contact-list__value" data-site="coordonnees.adresse">4 rue d’Alembert<br />93100&nbsp;Montreuil</p></div>
+            </li>
+            <li class="contact-list__item">
+              <span class="contact-list__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div><p class="contact-list__label">Horaires</p><p class="contact-list__value" data-site="coordonnees.horaires">Lun–&#8288;jeu&nbsp;: 9h–&#8288;12h et&nbsp;13h–&#8288;18h<br />Ven&nbsp;: 10h–&#8288;13h et&nbsp;14h–&#8288;18h</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Formulaire multi-étapes -->
+        <form class="form-card" data-multistep novalidate aria-label="Formulaire de demande de recrutement">
+          <!-- Champ piège anti-robot : doit rester vide -->
+          <div class="visually-hidden" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="stepper" aria-hidden="true">
+            <span class="stepper__seg" data-step-seg></span>
+            <span class="stepper__seg" data-step-seg></span>
+            <span class="stepper__seg" data-step-seg></span>
+          </div>
+          <p class="form-notice" role="note">L’envoi en ligne ouvre bientôt. En attendant, appelez-nous ou écrivez-nous&nbsp;: nous vous répondons rapidement.</p>
+          <p class="form-legend">Les champs marqués * sont obligatoires.</p>
+          <input type="hidden" name="profil_type" value="Entreprise" />
+
+          <!-- Étape 1 : le besoin -->
+          <div class="form-step" data-step="1">
+            <p class="form-step__kicker">Étape <span data-step-current>1</span> / <span data-step-total>3</span></p>
+            <h2 class="form-step__title">Votre besoin de recrutement</h2>
+            <p class="form-step__subtitle">Décrivez le poste à pourvoir&nbsp;: nous vous proposons des profils qualifiés sous 48h.</p>
+              <label class="field">
+                <span class="field__label">SIRET <span class="upload__req" aria-hidden="true">*</span></span>
+                <input class="input" type="text" name="siret" placeholder="123 456 789 00012" inputmode="numeric" maxlength="20" autocomplete="off" spellcheck="false" required />
+                <span class="field-error" hidden>Merci d’indiquer le SIRET.</span>
+              </label>
+            <div class="form-row form-row--2" style="margin-top:1.5rem">
+              <label class="field">
+                <span class="field__label">Nom de l’entreprise <span class="upload__req" aria-hidden="true">*</span></span>
+                <input class="input" type="text" name="entreprise" placeholder="Votre société" autocomplete="organization" required />
+                <span class="field-error" hidden>Merci d’indiquer le nom de l’entreprise.</span>
+              </label>
+              <label class="field">
+                <span class="field__label">N° TVA intracommunautaire <span class="upload__req" aria-hidden="true">*</span></span>
+                <input class="input" type="text" name="tva" placeholder="FR 12 345678901" required />
+                <span class="field-error" hidden>Merci d’indiquer le numéro de TVA.</span>
+              </label>
+            </div>
+              <label class="field" style="margin-top:1.5rem">
+                <span class="field__label">Poste recherché <span class="upload__req" aria-hidden="true">*</span></span>
+                <input class="input" type="text" name="poste_entreprise" placeholder="2 maçons coffreurs" required />
+                <span class="field-error" hidden>Merci d’indiquer le poste.</span>
+              </label>
+          </div>
+
+          <!-- Étape 2 : coordonnées -->
+          <div class="form-step" data-step="2">
+            <p class="form-step__kicker">Étape <span data-step-current>2</span> / <span data-step-total>3</span></p>
+            <h2 class="form-step__title">Vos coordonnées</h2>
+            <p class="form-step__subtitle">Pour que l’on puisse vous recontacter rapidement.</p>
+
+            <div class="form-row form-row--2">
+              <label class="field">
+                <span class="field__label">Prénom <span class="upload__req" aria-hidden="true">*</span></span>
+                <input class="input" type="text" name="prenom" placeholder="Votre prénom" autocomplete="given-name" required />
+                <span class="field-error" hidden>Merci d’indiquer votre prénom.</span>
+              </label>
+              <label class="field">
+                <span class="field__label">Nom <span class="upload__req" aria-hidden="true">*</span></span>
+                <input class="input" type="text" name="nom" placeholder="Votre nom" autocomplete="family-name" required />
+                <span class="field-error" hidden>Merci d’indiquer votre nom.</span>
+              </label>
+            </div>
+
+            <div class="form-row form-row--2">
+              <label class="field">
+                <span class="field__label">Email <span class="upload__req" aria-hidden="true">*</span></span>
+                <input class="input" type="email" name="email" placeholder="vous@email.fr" autocomplete="email" required />
+                <span class="field-error" hidden>Merci d’indiquer un email valide.</span>
+              </label>
+              <label class="field">
+                <span class="field__label">Téléphone <span class="upload__req" aria-hidden="true">*</span></span>
+                <input class="input" type="tel" name="telephone" placeholder="06 12 34 56 78" autocomplete="tel" required />
+                <span class="field-error" hidden>Merci d’indiquer un téléphone.</span>
+              </label>
+            </div>
+              <label class="field" style="margin-top:1.5rem">
+                <span class="field__label">Fonction dans l’entreprise <span class="upload__req" aria-hidden="true">*</span></span>
+                <input class="input" type="text" name="fonction" placeholder="Responsable RH, dirigeant…" required />
+                <span class="field-error" hidden>Merci d’indiquer votre fonction.</span>
+              </label>
+
+            <label class="check" style="margin-top:1.5rem; align-items:flex-start">
+              <input type="checkbox" name="consent" required />
+              <span class="check__box"></span>
+              <span style="font-size:var(--fs-small)">J’accepte que mes informations soient utilisées pour être recontacté(e) par JOBUP Intérim. <span class="upload__req" aria-hidden="true">*</span></span>
+            </label>
+            <span class="field-error" hidden>Merci d’accepter pour continuer.</span>
+          </div>
+
+          <!-- Étape 3 : précisions facultatives -->
+          <div class="form-step" data-step="3">
+            <p class="form-step__kicker">Étape <span data-step-current>3</span> / <span data-step-total>3</span></p>
+            <h2 class="form-step__title">Plus d’options <span class="upload__opt">— facultatif</span></h2>
+            <p class="form-step__subtitle">Facultatif&nbsp;: précisez le poste si vous le souhaitez. Vous pouvez aussi envoyer votre demande dès maintenant.</p>
+            <div class="form-row form-row--2">
+              <label class="field">
+                <span class="field__label">Secteur</span>
+                <select class="select" name="secteur_entreprise"><option value="">— Choisir —</option><option value="BTP &amp; Construction">BTP &amp; Construction</option><option value="Logistique">Logistique</option><option value="Tertiaire">Tertiaire</option><option value="Environnement">Environnement</option></select>
+              </label>
+              <label class="field">
+                <span class="field__label">Type de contrat</span>
+                <select class="select" name="contrat_entreprise"><option value="">— Choisir —</option><option value="Intérim">Intérim</option><option value="CDD">CDD</option><option value="CDI">CDI</option></select>
+              </label>
+            </div>
+            <div class="form-row form-row--2" style="margin-top:1.5rem">
+              <label class="field">
+                <span class="field__label">Nombre de postes</span>
+                <input class="input" type="text" name="nb_postes" placeholder="2" />
+              </label>
+              <label class="field">
+                <span class="field__label">Lieu de la mission</span>
+                <input class="input" type="text" name="lieu_mission" placeholder="91130 Ris-Orangis" />
+              </label>
+            </div>
+            <div class="form-row form-row--2" style="margin-top:1.5rem">
+              <label class="field">
+                <span class="field__label">Démarrage souhaité</span>
+                <select class="select" name="demarrage"><option value="">— Choisir —</option><option value="Dès que possible">Dès que possible</option><option value="Sous 48h (urgent)">Sous 48h (urgent)</option><option value="Dans la semaine">Dans la semaine</option><option value="Dans le mois">Dans le mois</option></select>
+              </label>
+              <label class="field">
+                <span class="field__label">Durée de mission</span>
+                <input class="input" type="text" name="duree_mission" placeholder="3 mois renouvelable" />
+              </label>
+            </div>
+              <label class="field" style="margin-top:1.5rem">
+                <span class="field__label">Rémunération proposée</span>
+                <input class="input" type="text" name="remu_entreprise" placeholder="13,50 €/h ou 2 200 €/mois" />
+              </label>
+              <label class="field" style="margin-top:1.5rem">
+                <span class="field__label">Description du poste</span>
+                <textarea class="textarea" name="desc_entreprise" placeholder="Présentez le poste et le contexte de la mission…"></textarea>
+              </label>
+              <label class="field" style="margin-top:1.5rem">
+                <span class="field__label">Missions principales</span>
+                <textarea class="textarea" name="missions_entreprise" placeholder="Les tâches principales…"></textarea>
+              </label>
+              <label class="field" style="margin-top:1.5rem">
+                <span class="field__label">Profil recherché</span>
+                <textarea class="textarea" name="profil_entreprise" placeholder="Expérience, diplômes, qualités…"></textarea>
+              </label>
+              <label class="field" style="margin-top:1.5rem">
+                <span class="field__label">Compétences / habilitations nécessaires</span>
+                <input class="input" type="text" name="habilitations" placeholder="CACES, Permis B, habilitation B1V…" />
+              </label>
+              <label class="field" style="margin-top:1.5rem">
+                <span class="field__label">Message complémentaire</span>
+                <textarea class="textarea" name="message_entreprise" placeholder="Toute information utile…"></textarea>
+              </label>
+          </div>
+
+          <!-- Succès -->
+          <div class="form-success" data-success>
+            <span class="form-success__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <h2 class="form-step__title">Demande envoyée&nbsp;!</h2>
+            <p class="form-step__subtitle">Merci&nbsp;! Notre équipe étudie votre besoin et revient vers vous rapidement.</p>
+          </div>
+
+          <p class="form-alert" data-form-alert role="alert" hidden></p>
+          <p class="form-privacy" data-privacy>JOBUP Intérim utilise ces informations uniquement pour traiter votre demande de recrutement et vous recontacter. Elles sont réservées à notre équipe et supprimées 24&nbsp;mois après leur réception. Vous pouvez y accéder, les corriger ou les faire supprimer en écrivant à contact@<wbr>jobinterim.com.</p>
 
           <div class="form-actions">
             <button type="button" class="btn btn--ghost btn--back" data-prev>← Précédent</button>
@@ -420,6 +631,6 @@
   <script src="../assets/js/site.js?v=20261126g" defer></script>
   <script src="../assets/js/main.js?v=20261126g" defer></script>
   <script src="../assets/js/animations.js?v=20261130f" defer></script>
-  <script src="../assets/js/contact.js?v=20261126g" defer></script>
+  <script src="../assets/js/contact.js?v=20261204a" defer></script>
 </body>
 </html>

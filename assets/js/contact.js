@@ -1,13 +1,54 @@
 /* ==========================================================================
-   contact.js — Formulaire multi-étapes, validation & uploads
-   - Étape 1 : profil · Étape 2 : besoin + uploads · Étape 3 : coordonnées
+   contact.js — Formulaires multi-étapes, validation & uploads
+   - Chaque formulaire [data-multistep] de la page est indépendant
+     (Emploi et recrutement : candidature + offre ; Contact : question).
+   - Portail Emploi et recrutement : ?parcours=emploi | offre
    ========================================================================== */
 (function () {
   "use strict";
 
   document.addEventListener("DOMContentLoaded", function () {
-    var form = document.querySelector("[data-multistep]");
-    if (!form) return;
+    initPortal();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-multistep]"), initForm);
+  });
+
+  /* ---- Portail « Emploi et recrutement » : affiche le formulaire du parcours choisi ----
+     Les entrées sont de vrais liens (?parcours=…) ; avec JavaScript, pas de rechargement. */
+  function initPortal() {
+    var portal = document.querySelector("[data-portal]");
+    if (!portal) return;
+    var choices = Array.prototype.slice.call(portal.querySelectorAll("[data-portal-target]"));
+    function select(name, updateUrl) {
+      choices.forEach(function (choice) {
+        var on = choice.getAttribute("data-portal-target") === name;
+        choice.classList.toggle("is-active", on);
+        choice.setAttribute("aria-current", on ? "true" : "false");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-portal-panel]"), function (panel) {
+        panel.hidden = panel.getAttribute("data-portal-panel") !== name;
+      });
+      if (updateUrl && window.history && window.history.replaceState) {
+        var url = new URL(window.location.href);
+        url.searchParams.set("parcours", name);
+        url.hash = "";
+        window.history.replaceState(null, "", url);
+      }
+    }
+    choices.forEach(function (choice) {
+      choice.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
+        select(choice.getAttribute("data-portal-target"), true);
+      });
+    });
+    var params = new URLSearchParams(window.location.search);
+    var parcours = (params.get("parcours") || "").toLowerCase();
+    // Anciens liens (?profil=entreprise) : parcours « offre ».
+    if (!parcours && (params.get("profil") || "").toLowerCase() === "entreprise") parcours = "offre";
+    if (parcours === "offre" || parcours === "emploi") select(parcours, false);
+  }
+
+  function initForm(form) {
 
     var steps = Array.prototype.slice.call(form.querySelectorAll(".form-step"));
     var segs = Array.prototype.slice.call(form.querySelectorAll("[data-step-seg]"));
@@ -262,15 +303,9 @@
       ["dragenter", "dragover"].forEach(function (ev) { dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.add("is-dragover"); }); });
       ["dragleave", "drop"].forEach(function (ev) { dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.remove("is-dragover"); }); });
       dropzone.addEventListener("drop", function (e) { var file = e.dataTransfer && e.dataTransfer.files[0]; if (file) { input.files = e.dataTransfer.files; setFile(file); } });
-      if (removeBtn) removeBtn.addEventListener("click", function (e) { e.stopPropagation(); input.value = ""; dropzone.classList.remove("has-file"); });
+      if (removeBtn) removeBtn.addEventListener("click", function (e) { e.stopPropagation(); input.value = ""; dropzone.classList.remove("has-file"); if (nameEl) nameEl.textContent = ""; });
     });
 
-    // Profil depuis l'URL (?profil=candidat|entreprise)
-    var profilParam = (new URLSearchParams(window.location.search).get("profil") || "").toLowerCase();
-    if (profilParam === "entreprise") setProfil("Entreprise");
-    else if (profilParam === "question") setProfil("Question");
-
-    // Page Déposer un CV : pas d'étape « profil », le formulaire commence directement.
     show(0);
-  });
+  }
 })();

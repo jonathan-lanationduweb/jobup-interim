@@ -29,7 +29,7 @@
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="../assets/css/app.css?v=20261130e" />
+  <link rel="stylesheet" href="../assets/css/app.css?v=20261204a" />
 
   <script type="application/ld+json">
   {
@@ -85,11 +85,11 @@
 
   <main id="main" data-screen-label="Contact">
     <!-- ===================== COORDONNÉES + FORMULAIRE ===================== -->
-    <section class="section contact-section" id="postuler" aria-labelledby="contact-title">
+    <section class="section contact-section" id="contact-formulaire" aria-labelledby="contact-title">
         <div class="container contact-head">
           <h1 id="contact-title" class="h2 contact-head__title">Contactez notre agence d’intérim <span class="text-accent">à Montreuil.</span></h1>
-          <p class="lead">Une question, un besoin de recrutement&nbsp;? Écrivez-nous ou appelez-nous&nbsp;: nous vous répondons rapidement.</p>
-          <p class="contact-head__switch">Vous êtes candidat&nbsp;? <a href="../deposer-un-cv/">Déposez votre CV <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          <p class="lead">Écrivez-nous ou appelez-nous&nbsp;: nous vous répondons rapidement.</p>
+          <p class="contact-head__switch">Vous cherchez un emploi ou vous recrutez&nbsp;? <a href="../deposer-un-cv/">Voir Emploi et recrutement <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
       <div class="container contact-grid">
         <!-- Coordonnées -->
@@ -118,127 +118,88 @@
         </div>
 
         <!-- Formulaire multi-étapes -->
-        <form class="form-card" data-multistep novalidate aria-label="Formulaire de contact">
+        <form class="form-card" data-multistep novalidate aria-label="Formulaire de question">
           <!-- Champ piège anti-robot : doit rester vide -->
           <div class="visually-hidden" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off" /></label></div>
           <div class="stepper" aria-hidden="true">
             <span class="stepper__seg" data-step-seg></span>
             <span class="stepper__seg" data-step-seg></span>
-            <span class="stepper__seg" data-step-seg></span>
           </div>
+          <p class="form-notice" role="note">L’envoi en ligne ouvre bientôt. En attendant, appelez-nous ou écrivez-nous&nbsp;: nous vous répondons rapidement.</p>
+          <p class="form-legend">Les champs marqués * sont obligatoires.</p>
+          <input type="hidden" name="profil_type" value="Question" />
 
-          <!-- Step 1 : Profil -->
-          <div class="form-step is-active" data-step="1">
-            <p class="form-step__kicker">Étape <span data-step-current>1</span> / <span data-step-total>3</span></p>
-            <h2 class="form-step__title">Votre demande</h2>
-            <p class="form-step__subtitle">Dites-nous ce qui vous amène.</p>
-
-            <div class="segmented-block">
-              <span class="field__label">Vous nous écrivez pour</span>
-              <div class="segmented" data-segmented role="group" aria-label="Vous nous écrivez pour">
-                <button type="button" class="segmented__option is-active" aria-pressed="true" data-value="Question">Une question</button>
-                <button type="button" class="segmented__option" aria-pressed="false" data-value="Entreprise">Je recrute (entreprise)</button>
-              </div>
-              <input type="hidden" name="profil_type" value="Question" />
-            </div>
-          </div>
-
-          <!-- Step 2 : Votre besoin -->
-          <div class="form-step" data-step="2">
-            <p class="form-step__kicker">Étape <span data-step-current>2</span> / <span data-step-total>3</span></p>
-            <!-- ===== QUESTION ===== -->
-            <div data-profil-panel="Question">
-              <h2 class="form-step__title">Votre question</h2>
-              <p class="form-step__subtitle">Posez-nous votre question&nbsp;: nous vous répondons rapidement.</p>
+          <!-- Étape 1 : la question -->
+          <div class="form-step" data-step="1">
+            <p class="form-step__kicker">Étape <span data-step-current>1</span> / <span data-step-total>2</span></p>
+            <h2 class="form-step__title">Votre question</h2>
+            <p class="form-step__subtitle">Posez-nous votre question&nbsp;: nous vous répondons rapidement.</p>
               <label class="field">
                 <span class="field__label">Sujet <span class="upload__opt">— facultatif</span></span>
                 <input class="input" type="text" name="sujet" placeholder="Une mission, un document, un rendez-vous…" maxlength="150" />
               </label>
               <label class="field" style="margin-top:1.5rem">
                 <span class="field__label">Votre message <span class="upload__req" aria-hidden="true">*</span></span>
-                <textarea class="textarea" name="message" placeholder="Écrivez votre question…" required maxlength="3000"></textarea>
+                <textarea class="textarea" name="message" placeholder="Écrivez votre question…" maxlength="3000" required></textarea>
                 <span class="field-error" hidden>Merci d’écrire votre question.</span>
               </label>
-            </div>
-
-            <!-- ===== ENTREPRISE ===== -->
-            <div data-profil-panel="Entreprise" hidden>
-              <h2 class="form-step__title">Votre offre / besoin de recrutement</h2>
-              <p class="form-step__subtitle">Décrivez le poste à pourvoir : nous vous proposons des profils qualifiés sous 48h.</p>
-              <div class="form-row form-row--2">
-                <label class="field"><span class="field__label">Nom de l'entreprise <span class="upload__req" aria-hidden="true">*</span></span><input class="input" type="text" name="entreprise" placeholder="Votre société" required /><span class="field-error" hidden>Merci d'indiquer le nom de l'entreprise.</span></label>
-                <label class="field"><span class="field__label">Secteur</span><select class="select" name="secteur_entreprise"><option value="BTP &amp; Construction">BTP &amp; Construction</option><option value="Logistique">Logistique</option><option value="Tertiaire">Tertiaire</option><option value="Environnement">Environnement</option></select></label>
+            <div class="upload" style="margin-top:1.5rem">
+              <span class="upload__label">Pièce jointe <span class="upload__opt">— facultatif</span></span>
+              <div class="dropzone dropzone--compact" data-dropzone tabindex="0" role="button" aria-label="Téléverser une pièce jointe">
+                <input type="file" name="piece_jointe" accept=".pdf,.doc,.docx" hidden />
+                <div class="dropzone__prompt">
+                  <span class="dropzone__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></svg></span>
+                  <span class="dropzone__body"><span class="dropzone__title">Téléverser</span><span class="dropzone__hint">PDF, DOC, DOCX&nbsp;— 5&nbsp;Mo&nbsp;max</span></span>
+                </div>
+                <div class="dropzone__file">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                  <span data-file-name></span>
+                  <button type="button" class="dropzone__remove" data-file-remove>Retirer</button>
+                </div>
               </div>
-              <div class="form-row form-row--2" style="margin-top:1.5rem">
-                <label class="field"><span class="field__label">SIRET <span class="upload__req" aria-hidden="true">*</span></span><input class="input" type="text" name="siret" inputmode="numeric" placeholder="123 456 789 00012" required /><span class="field-error" hidden>Merci d'indiquer le SIRET.</span></label>
-                <label class="field"><span class="field__label">N° TVA intracommunautaire <span class="upload__req" aria-hidden="true">*</span></span><input class="input" type="text" name="tva" placeholder="FR 12 345678901" required /><span class="field-error" hidden>Merci d'indiquer le numéro de TVA.</span></label>
-              </div>
-              <div class="form-row form-row--2" style="margin-top:1.5rem">
-                <label class="field"><span class="field__label">Poste recherché <span class="upload__req" aria-hidden="true">*</span></span><input class="input" type="text" name="poste_entreprise" placeholder="2 maçons coffreurs" required /><span class="field-error" hidden>Merci d'indiquer le poste.</span></label>
-                <label class="field"><span class="field__label">Type de contrat</span><select class="select" name="contrat_entreprise"><option>Intérim</option><option>CDD</option><option>CDI</option></select></label>
-              </div>
-              <div class="form-row form-row--2" style="margin-top:1.5rem">
-                <label class="field"><span class="field__label">Nombre de postes</span><input class="input" type="text" name="nb_postes" placeholder="2" /></label>
-                <label class="field"><span class="field__label">Lieu de la mission</span><input class="input" type="text" name="lieu_mission" placeholder="91130 Ris-Orangis" /></label>
-              </div>
-              <div class="form-row form-row--2" style="margin-top:1.5rem">
-                <label class="field"><span class="field__label">Démarrage souhaité</span><select class="select" name="demarrage"><option>Dès que possible</option><option>Sous 48h (urgent)</option><option>Dans la semaine</option><option>Dans le mois</option></select></label>
-                <label class="field"><span class="field__label">Durée de mission</span><input class="input" type="text" name="duree_mission" placeholder="3 mois renouvelable" /></label>
-              </div>
-              <label class="field" style="margin-top:1.5rem"><span class="field__label">Rémunération proposée</span><input class="input" type="text" name="remu_entreprise" placeholder="13,50 €/h ou 2 200 €/mois" /></label>
-              <label class="field" style="margin-top:1.5rem"><span class="field__label">Description du poste</span><textarea class="textarea" name="desc_entreprise" placeholder="Présentez le poste et le contexte de la mission…"></textarea></label>
-              <label class="field" style="margin-top:1.5rem"><span class="field__label">Missions principales</span><textarea class="textarea" name="missions_entreprise" placeholder="Les tâches principales…"></textarea></label>
-              <label class="field" style="margin-top:1.5rem"><span class="field__label">Profil recherché</span><textarea class="textarea" name="profil_entreprise" placeholder="Expérience, diplômes, qualités…"></textarea></label>
-              <label class="field" style="margin-top:1.5rem"><span class="field__label">Compétences / habilitations nécessaires</span><input class="input" type="text" name="habilitations" placeholder="CACES, Permis B, habilitation B1V…" /></label>
-              <label class="field" style="margin-top:1.5rem"><span class="field__label">Message complémentaire <span class="upload__opt">— optionnel</span></span><textarea class="textarea" name="message_entreprise" placeholder="Toute information utile…"></textarea></label>
             </div>
           </div>
 
-          <!-- Step 3 : Coordonnées -->
-          <div class="form-step" data-step="3">
-            <p class="form-step__kicker">Étape <span data-step-current>3</span> / <span data-step-total>3</span></p>
+          <!-- Étape 2 : coordonnées -->
+          <div class="form-step" data-step="2">
+            <p class="form-step__kicker">Étape <span data-step-current>2</span> / <span data-step-total>2</span></p>
             <h2 class="form-step__title">Vos coordonnées</h2>
-            <p class="form-step__subtitle">Pour que l'on puisse vous recontacter rapidement.</p>
+            <p class="form-step__subtitle">Pour que l’on puisse vous recontacter rapidement.</p>
 
             <div class="form-row form-row--2">
               <label class="field">
                 <span class="field__label">Prénom <span class="upload__req" aria-hidden="true">*</span></span>
-                <input class="input" type="text" name="prenom" placeholder="Votre prénom" required />
-                <span class="field-error" hidden>Merci d'indiquer votre prénom.</span>
+                <input class="input" type="text" name="prenom" placeholder="Votre prénom" autocomplete="given-name" required />
+                <span class="field-error" hidden>Merci d’indiquer votre prénom.</span>
               </label>
               <label class="field">
                 <span class="field__label">Nom <span class="upload__req" aria-hidden="true">*</span></span>
-                <input class="input" type="text" name="nom" placeholder="Votre nom" required />
-                <span class="field-error" hidden>Merci d'indiquer votre nom.</span>
+                <input class="input" type="text" name="nom" placeholder="Votre nom" autocomplete="family-name" required />
+                <span class="field-error" hidden>Merci d’indiquer votre nom.</span>
               </label>
             </div>
 
             <div class="form-row form-row--2">
               <label class="field">
                 <span class="field__label">Email <span class="upload__req" aria-hidden="true">*</span></span>
-                <input class="input" type="email" name="email" placeholder="vous@email.fr" required />
-                <span class="field-error" hidden>Merci d'indiquer un email valide.</span>
+                <input class="input" type="email" name="email" placeholder="vous@email.fr" autocomplete="email" required />
+                <span class="field-error" hidden>Merci d’indiquer un email valide.</span>
               </label>
               <label class="field">
-                <span class="field__label">Téléphone <span class="upload__req" aria-hidden="true" data-show-for="Entreprise" hidden>*</span><span class="upload__opt" data-show-for="Question">— facultatif</span></span>
-                <input class="input" type="tel" name="telephone" placeholder="06 12 34 56 78" required data-optional-for="Question" />
-                <span class="field-error" hidden>Merci d'indiquer un téléphone.</span>
+                <span class="field__label">Téléphone <span class="upload__opt">— facultatif</span></span>
+                <input class="input" type="tel" name="telephone" placeholder="06 12 34 56 78" autocomplete="tel" />
               </label>
-            </div>
-
-            <div data-profil-panel="Entreprise" hidden style="margin-top:1.5rem">
-              <label class="field"><span class="field__label">Fonction dans l'entreprise <span class="upload__req" aria-hidden="true">*</span></span><input class="input" type="text" name="fonction" placeholder="Responsable RH, dirigeant…" required /><span class="field-error" hidden>Merci d'indiquer votre fonction.</span></label>
             </div>
 
             <label class="check" style="margin-top:1.5rem; align-items:flex-start">
               <input type="checkbox" name="consent" required />
               <span class="check__box"></span>
-              <span style="font-size:var(--fs-small)">J'accepte que mes informations soient utilisées pour être recontacté(e) par JOBUP Intérim.</span>
+              <span style="font-size:var(--fs-small)">J’accepte que mes informations soient utilisées pour être recontacté(e) par JOBUP Intérim. <span class="upload__req" aria-hidden="true">*</span></span>
             </label>
-            <span class="field-error" hidden>Merci d'accepter pour continuer.</span>
+            <span class="field-error" hidden>Merci d’accepter pour continuer.</span>
           </div>
 
-          <!-- Success -->
+          <!-- Succès -->
           <div class="form-success" data-success>
             <span class="form-success__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <h2 class="form-step__title">Demande envoyée&nbsp;!</h2>
@@ -246,6 +207,7 @@
           </div>
 
           <p class="form-alert" data-form-alert role="alert" hidden></p>
+          <p class="form-privacy" data-privacy>JOBUP Intérim utilise ces informations uniquement pour répondre à votre demande. Elles sont réservées à notre équipe et supprimées 24&nbsp;mois après leur réception. Vous pouvez y accéder, les corriger ou les faire supprimer en écrivant à contact@<wbr>jobinterim.com.</p>
 
           <div class="form-actions">
             <button type="button" class="btn btn--ghost btn--back" data-prev>← Précédent</button>
@@ -294,36 +256,36 @@
         </div>
         <div class="faq-cards__grid">
           <article class="faq-card" data-animate>
-            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-1">Je suis candidat, dois-je utiliser ce formulaire&nbsp;?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
-            <div class="faq-card__a" id="faq-card-1"><p>Non. Pour postuler, passez par la page <a href="../deposer-un-cv/">Déposer un CV</a>&nbsp;: elle est faite pour les candidats.</p></div>
+            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-1">Je suis candidat, dois-je utiliser ce formulaire ?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <div class="faq-card__a" id="faq-card-1"><p>Non. Pour postuler, passez par <a href="../deposer-un-cv/?parcours=emploi">Emploi et recrutement</a> : elle est faite pour les candidats.</p></div>
           </article>
           <article class="faq-card" data-animate data-animate-delay="1">
-            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-2">Quand recevrai-je une réponse&nbsp;?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
-            <div class="faq-card__a" id="faq-card-2"><p>Nous répondons en semaine, dès que possible. Pour une demande urgente, appelez-nous au <a href="tel:+33148302902">01&nbsp;48&nbsp;30&nbsp;29&nbsp;02</a>.</p></div>
+            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-2">Quand recevrai-je une réponse ?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <div class="faq-card__a" id="faq-card-2"><p>Nous répondons en semaine, dès que possible. Pour une demande urgente, appelez-nous au <a href="tel:+33148302902">01 48 30 29 02</a>.</p></div>
           </article>
           <article class="faq-card" data-animate>
-            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-3">Que préparer pour une demande de personnel&nbsp;?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
-            <div class="faq-card__a" id="faq-card-3"><p>L’intitulé du poste, le nombre de personnes, le lieu, la date de démarrage, la durée et la rémunération proposée.</p></div>
+            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-3">Que préparer pour une demande de personnel ?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <div class="faq-card__a" id="faq-card-3"><p>L’intitulé du poste, le nombre de personnes, le lieu, la date de démarrage, la durée et la rémunération proposée. Déposez votre besoin depuis <a href="../deposer-un-cv/?parcours=offre">Je propose une offre</a>.</p></div>
           </article>
           <article class="faq-card" data-animate data-animate-delay="1">
-            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-4">Pourquoi demandez-vous le SIRET de l’entreprise&nbsp;?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-4">Pourquoi demandez-vous le SIRET de l’entreprise ?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
             <div class="faq-card__a" id="faq-card-4"><p>Pour identifier votre entreprise avant d’établir le contrat de mise à disposition du personnel.</p></div>
           </article>
           <article class="faq-card" data-animate>
-            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-5">Pouvez-vous recruter en urgence&nbsp;?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
-            <div class="faq-card__a" id="faq-card-5"><p>Choisissez «&nbsp;Sous 48h (urgent)&nbsp;» dans le formulaire, ou appelez-nous directement pour aller plus vite.</p></div>
+            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-5">Pouvez-vous recruter en urgence ?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <div class="faq-card__a" id="faq-card-5"><p>Choisissez « Sous 48h (urgent) » dans le formulaire <a href="../deposer-un-cv/?parcours=offre">Je propose une offre</a>, ou appelez-nous directement pour aller plus vite.</p></div>
           </article>
           <article class="faq-card" data-animate data-animate-delay="1">
-            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-6">Le téléphone est-il obligatoire&nbsp;?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
-            <div class="faq-card__a" id="faq-card-6"><p>Pas pour une simple question&nbsp;: nous vous répondons par e-mail. Pour un recrutement, il nous permet d’échanger rapidement sur le poste.</p></div>
+            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-6">Le téléphone est-il obligatoire ?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <div class="faq-card__a" id="faq-card-6"><p>Pas pour une simple question : nous vous répondons par e-mail. Pour un recrutement, il nous permet d’échanger rapidement sur le poste.</p></div>
           </article>
           <article class="faq-card" data-animate>
-            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-7">Puis-je passer sans rendez-vous&nbsp;?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-7">Puis-je passer sans rendez-vous ?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
             <div class="faq-card__a" id="faq-card-7"><p>Oui, pendant les heures d’ouverture, du lundi au jeudi de 9h à 12h et de 13h à 18h, et le vendredi de 10h à 13h et de 14h à 18h, pour déposer un CV ou poser une question. Si vous venez pour un échange plus long, ou si vous ne pouvez venir qu’à un moment précis de la journée, appelez-nous avant&nbsp;: cela vous évite d’attendre et nous permet de prendre le temps nécessaire avec vous.</p></div>
           </article>
           <article class="faq-card" data-animate data-animate-delay="1">
-            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-8">Je suis une entreprise, qui dois-je demander&nbsp;?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
-            <div class="faq-card__a" id="faq-card-8"><p>Appelez le <a href="tel:+33148302902">01&nbsp;48&nbsp;30&nbsp;29&nbsp;02</a> et dites simplement que vous avez un besoin de personnel&nbsp;: l’équipe vous oriente vers la personne qui suit les recrutements. Vous pouvez aussi utiliser le formulaire de cette page en choisissant «&nbsp;Je recrute&nbsp;». Préparez l’intitulé du poste, le lieu, les horaires et la date de démarrage&nbsp;: l’échange sera plus court et plus précis.</p></div>
+            <h3 class="faq-card__q"><button class="faq-card__btn" type="button" aria-expanded="true" aria-controls="faq-card-8">Je suis une entreprise, qui dois-je demander ?<span class="faq-card__toggle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <div class="faq-card__a" id="faq-card-8"><p>Appelez le <a href="tel:+33148302902">01&nbsp;48&nbsp;30&nbsp;29&nbsp;02</a> et dites simplement que vous avez un besoin de personnel&nbsp;: l’équipe vous oriente vers la personne qui suit les recrutements. Vous pouvez aussi déposer votre besoin depuis <a href="../deposer-un-cv/?parcours=offre">Je propose une offre</a>. Préparez l’intitulé du poste, le lieu, les horaires et la date de démarrage&nbsp;: l’échange sera plus court et plus précis.</p></div>
           </article>
         </div>
         <p class="faq-cards__more"><a href="../faq/">Toutes nos questions fréquentes <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
@@ -402,7 +364,7 @@
   <script src="../assets/js/site.js?v=20261126g" defer></script>
   <script src="../assets/js/main.js?v=20261126g" defer></script>
   <script src="../assets/js/animations.js?v=20261130f" defer></script>
-  <script src="../assets/js/contact.js?v=20261126g" defer></script>
+  <script src="../assets/js/contact.js?v=20261204a" defer></script>
   <!-- Carte Google : chargée seulement après le clic sur « Afficher la carte » ; choix gardé pour la visite (sessionStorage). -->
   <script>
   (function () {
