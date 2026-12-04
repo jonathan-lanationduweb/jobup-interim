@@ -72,7 +72,8 @@
   .footer-credit a { display: inline-block; padding-block: 0.65rem; }
   .footer-col__list span { display: inline-block; padding-block: 0.65rem; }
 
-  .hero-stats { position: static; background: var(--color-primary-strong); }
+  /* Même bande que sur ordinateur : dégradé bleu nuit (sur la photo, ou sur le fond bleu nuit du hero). */
+  .hero-stats { position: static; background: linear-gradient(180deg, rgba(11, 38, 86, 0.45), rgba(11, 38, 86, 0.88)); }
   .hero__inner { padding-bottom: var(--space-8); min-height: auto; height: auto; }
 
   .contact-grid { grid-template-columns: 1fr; }
