@@ -314,8 +314,10 @@
 /* Quatre familles de métiers : colonnes égales sur une ligne, cartes un peu plus compactes
    pour garder des titres lisibles ; deux colonnes sur tablette, une sur mobile. */
 .job-families .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.job-families .grid--4 .value-card { padding: var(--space-6) var(--space-5); }
-.job-families .grid--4 .value-card__title { font-size: calc(clamp(1.05rem, 0.95rem + 0.3vw, 1.2rem) * var(--fs-scale-title)); }
+@media (min-width: 1025px) {
+  .job-families .grid--4 .value-card { padding: var(--space-5) 1.25rem; }
+  .job-families .grid--4 .value-card__title { font-size: calc(clamp(1.05rem, 0.95rem + 0.3vw, 1.2rem) * var(--fs-scale-title)); }
+}
 @media (max-width: 1024px) { .job-families .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .job-families .grid--4 { grid-template-columns: 1fr; } }
 .job-family__link .icon { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
@@ -426,7 +428,7 @@
 .process__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; }
 
 /* ----------------------------- CTA BANNER ------------------------------- */
-.cta-banner { background: transparent; }
+.cta-banner { background: var(--color-surface); }
 .cta-banner__box {
   background: linear-gradient(120deg, var(--color-primary), var(--color-primary-strong));
   border-radius: var(--radius-xl);
