@@ -101,6 +101,60 @@
     sync();
   }
 
+  /* ---- Cartes en carrousel sur téléphone (Nos conseils, Bien choisir) ---- */
+  (function () {
+    var tracks = document.querySelectorAll("[data-carousel]");
+    if (!tracks.length) return;
+    var phone = window.matchMedia("(max-width: 768px)");
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    tracks.forEach(function (track) {
+      var dots = track.parentElement.querySelector("[data-carousel-dots]");
+      var cards = Array.prototype.slice.call(track.children);
+      if (!dots || cards.length < 2) return;
+      var buttons = cards.map(function (card, index) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "carousel-dots__dot";
+        button.setAttribute("aria-label", "Carte " + (index + 1) + " sur " + cards.length);
+        button.addEventListener("click", function () {
+          track.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: reduced.matches ? "auto" : "smooth" });
+        });
+        dots.appendChild(button);
+        return button;
+      });
+      var current = function () {
+        var left = track.scrollLeft, best = 0;
+        cards.forEach(function (card, index) {
+          if (Math.abs(card.offsetLeft - cards[0].offsetLeft - left) < Math.abs(cards[best].offsetLeft - cards[0].offsetLeft - left)) best = index;
+        });
+        // En fin de course, la dernière carte peut ne pas atteindre le bord gauche : elle est la carte courante.
+        if (left + track.clientWidth >= track.scrollWidth - 2) best = cards.length - 1;
+        buttons.forEach(function (button, index) { button.setAttribute("aria-current", String(index === best)); });
+      };
+      var frame = 0;
+      track.addEventListener("scroll", function () {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(current);
+      }, { passive: true });
+      var sync = function () {
+        var on = phone.matches;
+        dots.hidden = !on;
+        if (on) {
+          track.setAttribute("role", "region");
+          track.setAttribute("aria-roledescription", "carrousel");
+          track.setAttribute("aria-label", track.getAttribute("data-carousel-label") || "Cartes");
+          track.tabIndex = 0;
+          current();
+        } else {
+          ["role", "aria-roledescription", "aria-label", "tabindex"].forEach(function (name) { track.removeAttribute(name); });
+        }
+      };
+      if (phone.addEventListener) phone.addEventListener("change", sync);
+      else if (phone.addListener) phone.addListener(sync);
+      sync();
+    });
+  })();
+
   /* ---- Footer current year ---- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

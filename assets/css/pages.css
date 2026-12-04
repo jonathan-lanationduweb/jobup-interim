@@ -243,3 +243,41 @@
   .page-hero .hero__title em { white-space: normal; }
   .choice-card { padding: var(--space-6) var(--space-5); }
 }
+
+/* Encart qui prolonge la section du dessus (même fond) : pas de double espacement. */
+.section.section--attached { padding-top: 0; }
+
+/* Cartes en carrousel sur téléphone (Nos conseils, Bien choisir) : défilement de côté avec points
+   de navigation (main.js). Au-dessus de 768 px, la grille reste normale. */
+.carousel-dots { display: none; }
+@media (max-width: 768px) {
+  .grid.carousel-mobile {
+    display: flex;
+    gap: var(--space-4);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: var(--space-1) var(--gutter) var(--space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .grid.carousel-mobile::-webkit-scrollbar { display: none; }
+  .grid.carousel-mobile:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+  .grid.carousel-mobile > .card { flex: 0 0 min(85%, 420px); scroll-snap-align: start; }
+  /* Les cartes hors écran sur le côté n'attendent pas le défilement vertical pour apparaître. */
+  .anim-ready .carousel-mobile > [data-animate] { opacity: 1; transform: none; }
+  .carousel-dots:not([hidden]) { display: flex; justify-content: center; gap: var(--space-1); margin-top: var(--space-3); }
+  .carousel-dots__dot {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer;
+  }
+  .carousel-dots__dot::before {
+    content: ""; width: 8px; height: 8px; border-radius: 999px;
+    background: var(--color-border-strong); transition: width 0.2s ease, background-color 0.2s ease;
+  }
+  .carousel-dots__dot[aria-current="true"]::before { width: 22px; background: var(--color-primary); }
+  .carousel-dots__dot:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 999px; }
+}
+@media (prefers-reduced-motion: reduce) { .carousel-dots__dot::before { transition: none; } }
