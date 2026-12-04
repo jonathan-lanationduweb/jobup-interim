@@ -256,6 +256,35 @@
       </div>
     </section>
 
+    <!-- ============================= CARTE DE L’AGENCE ============================= -->
+    <section class="section section--white contact-map" aria-labelledby="contact-map-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-animate="fade">
+          <span class="eyebrow">L’agence</span>
+          <h2 id="contact-map-title" class="h2">Venir nous rencontrer <span class="text-accent">à Montreuil.</span></h2>
+        </div>
+        <div class="contact-map__frame" data-animate>
+          <!-- La carte Google n’est chargée qu’après un clic (aucune connexion à Google avant). -->
+          <div class="contact-map__placeholder" data-map-placeholder>
+            <button type="button" class="btn btn--primary" data-map-load>Afficher la carte</button>
+            <p class="contact-map__note">L’affichage de la carte entraîne une connexion aux serveurs de Google.</p>
+          </div>
+        </div>
+        <div class="contact-map__actions" data-animate>
+          <a class="btn btn--deep" href="https://www.google.com/maps?q=48.855297,2.417341" target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn btn--ghost" href="tel:+33148302902">01 48 30 29 02</a>
+        </div>
+      </div>
+      <style>
+        .contact-map__frame { width: 100%; height: 320px; border-radius: 12px; overflow: hidden; }
+        .contact-map__frame iframe { display: block; }
+        .contact-map__placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; height: 100%; padding: 1.5rem; border-radius: 12px; background: var(--color-bg); text-align: center; }
+        .contact-map__placeholder[hidden] { display: none; }
+        .contact-map__note { max-width: 40ch; margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 1.5; }
+        .contact-map__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+      </style>
+    </section>
+
     <!-- ============================= QUESTIONS AVANT DE POSTULER ============================= -->
     <section class="section section--alt faq-cards" aria-labelledby="faq-cards-title">
       <div class="container">
@@ -374,5 +403,33 @@
   <script src="../assets/js/main.js?v=20261126g" defer></script>
   <script src="../assets/js/animations.js?v=20261130f" defer></script>
   <script src="../assets/js/contact.js?v=20261126g" defer></script>
+  <!-- Carte Google : chargée seulement après le clic sur « Afficher la carte » ; choix gardé pour la visite (sessionStorage). -->
+  <script>
+  (function () {
+    var KEY = 'jobup-carte-google';
+    var placeholder = document.querySelector('[data-map-placeholder]');
+    if (!placeholder) return;
+    function showMap(focus) {
+      if (placeholder.hidden) return;
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.google.com/maps?q=48.855297,2.417341&hl=fr&z=16&output=embed';
+      iframe.width = '100%';
+      iframe.height = '320';
+      iframe.style.border = '0';
+      iframe.style.borderRadius = '12px';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.title = 'Agence JOBUP Intérim, 4 rue d’Alembert, 93100 Montreuil';
+      placeholder.parentNode.appendChild(iframe);
+      placeholder.hidden = true;
+      if (focus) iframe.focus();
+    }
+    try { if (sessionStorage.getItem(KEY) === '1') showMap(false); } catch (e) {}
+    placeholder.querySelector('[data-map-load]').addEventListener('click', function () {
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      showMap(true);
+    });
+  })();
+  </script>
 </body>
 </html>
